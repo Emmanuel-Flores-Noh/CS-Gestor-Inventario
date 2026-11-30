@@ -3,6 +3,9 @@ public class GestorInventario {
         if (precioBase < 0) {
             throw new IllegalArgumentException("El precio no puede ser negativo");
         }
+        if (porcentajeDescuento < 0 || porcentajeDescuento > 100) {
+            throw new IllegalArgumentException("El descuento debe estar entre 0 y 100");
+        }
         double descuento = precioBase * (porcentajeDescuento / 100);
         double total = precioBase - descuento;
 
@@ -16,11 +19,11 @@ public class GestorInventario {
         if (stockActual < 0 || cantidadSolicitada <= 0) {
             return false;
         }
-        return stockActual > cantidadSolicitada;
+        return stockActual >= cantidadSolicitada;
     }
 
     public String generarCodigoLote(String categoria, int numero) {
-        if (categoria == null || categoria.isBlank()) {
+        if (categoria == null || categoria.isBlank() || numero <= 0) {
             return null;
         }
         return categoria.trim().toUpperCase() + "-" + numero;
